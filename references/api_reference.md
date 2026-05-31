@@ -116,6 +116,16 @@ Base URL: `https://api.cloudflare.com/client/v4`
 | `mitigation_timeout` | 封禁时间(秒) | ✅ |
 | `counting_expression` | 高级计数条件 | ❌ (Business+) |
 
+## 常见陷阱速查
+
+| 陷阱 | 根因 | 快速修复 |
+|------|------|---------|
+| DNS 灰色云（所有CNAME/A记录 `proxied: false`） | 流量直通源站，WAF/CDN/缓存/限流全部旁路 | Dashboard→DNS→点击灰色云→变为橙色云 |
+| Next.js trailing slash 误伤静态文件 | `trailingSlash: true` 导致 robots.txt/sitemap.xml 301重定向 | Cloudflare Transform Rule 或 vercel.json `"trailingSlash": false` |
+| Token 用 Read 做 PATCH | Zone Settings 返回 success 但实际不生效 | Token 必须 Zone Settings → **Edit** |
+| Free 套餐部署了 Pro 规则 | API 返回 `not entitled` | 先 `GET /zones/:zone` → 检查 `.result.plan.name` |
+| WAF PUT 覆盖已有规则 | 不知道入口点已有规则 | 先 GET entrypoint → 合并规则 → 再 PUT |
+
 ## API Token 最小权限（5行）
 
 创建地址: `https://dash.cloudflare.com/profile/api-tokens`
