@@ -1,2 +1,15 @@
 *.skill
 .DS_Store
+
+# Secrets — Cloudflare API token / credentials never committed
+.env
+.env.*
+*.pem
+*.key
+credentials*
+
+# Scan outputs / logs (may contain zone or account data)
+*.log
+/output/
+/reports/
+__pycache__/
